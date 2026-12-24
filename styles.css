@@ -53,25 +53,21 @@ body {
   width: 62vw; height: 62vw; min-width: 520px; min-height: 520px;
   top: -24vw; left: -14vw;
   background: radial-gradient(circle, rgba(216, 232, 255, .92), rgba(226, 238, 255, 0) 70%);
-  animation: drift-a 12s ease-in-out infinite alternate;
 }
 .aurora-b {
   width: 56vw; height: 56vw; min-width: 460px; min-height: 460px;
   bottom: -22vw; right: -12vw;
   background: radial-gradient(circle, rgba(235, 226, 255, .85), rgba(242, 236, 255, 0) 70%);
-  animation: drift-b 14s ease-in-out infinite alternate;
 }
 .aurora-c {
   width: 44vw; height: 44vw; min-width: 360px; min-height: 360px;
   top: 34%; right: 8%;
   background: radial-gradient(circle, rgba(220, 245, 242, .72), rgba(230, 248, 246, 0) 70%);
-  animation: drift-c 11s ease-in-out infinite alternate;
 }
 .aurora-d {
   width: 40vw; height: 40vw; min-width: 320px; min-height: 320px;
   bottom: 12%; left: 6%;
   background: radial-gradient(circle, rgba(255, 240, 224, .70), rgba(255, 246, 235, 0) 70%);
-  animation: drift-d 13s ease-in-out infinite alternate;
 }
 
 .halo {
@@ -270,7 +266,6 @@ main { position: relative; z-index: 1; }
     radial-gradient(closest-side at 18% 28%, rgba(255,255,255,.72), rgba(255,255,255,0) 72%),
     radial-gradient(closest-side at 82% 78%, rgba(205, 224, 255, .42), rgba(205, 224, 255, 0) 72%),
     radial-gradient(closest-side at 72% 16%, rgba(240, 224, 255, .36), rgba(240, 224, 255, 0) 70%);
-  animation: liquid-morph 14s ease-in-out infinite alternate;
 }
 @keyframes liquid-morph {
   0%   { transform: translate3d(-2%, 0, 0) scale(1); border-radius: 46% 54% 40% 60% / 52% 42% 58% 48%; }
@@ -320,7 +315,6 @@ main { position: relative; z-index: 1; }
     radial-gradient(closest-side at 78% 72%, rgba(198, 222, 255, .48), rgba(198, 222, 255, 0) 70%),
     radial-gradient(closest-side at 68% 18%, rgba(238, 220, 255, .40), rgba(238, 220, 255, 0) 66%),
     radial-gradient(closest-side at 28% 82%, rgba(255, 238, 216, .34), rgba(255, 238, 216, 0) 66%);
-  animation: caustic-shift 13s ease-in-out infinite alternate;
 }
 .caustic-alt {
   opacity: .55;
@@ -422,7 +416,6 @@ main { position: relative; z-index: 1; }
     inset 0 -10px 24px rgba(160,185,225,.22),
     0 30px 70px -20px rgba(45,65,105,.18);
   border: 1.5px solid rgba(255,255,255,.9);
-  animation: orb-breathe 11s ease-in-out infinite alternate;
 }
 .orb-large {
   width: clamp(200px, 30vw, 380px);
@@ -665,7 +658,6 @@ main { position: relative; z-index: 1; }
     inset 0 -14px 30px rgba(155,180,225,.20),
     0 28px 64px -20px rgba(42,62,102,.18);
   border: 1.5px solid rgba(255,255,255,.92);
-  animation: bubble-morph 12s ease-in-out infinite alternate;
 }
 @keyframes bubble-morph {
   to { border-radius: 46% 54% 59% 41% / 43% 56% 44% 57%; }
@@ -956,7 +948,6 @@ main { position: relative; z-index: 1; }
     inset 0 -18px 40px rgba(160,185,225,.22),
     0 34px 80px -22px rgba(42,62,102,.20);
   border: 1.5px solid rgba(255,255,255,.94);
-  animation: bubble-morph 12s ease-in-out infinite alternate;
   transform: translate3d(0, calc((var(--p, .5) - .5) * -40px), 0);
 }
 .orb-copy h2 { font-size: clamp(1.55rem, 2.5vw, 2.25rem); }
@@ -1042,7 +1033,6 @@ main { position: relative; z-index: 1; }
     inset 0 -16px 36px rgba(155,180,225,.22),
     0 32px 76px -20px rgba(42,62,102,.20);
   border: 1.5px solid rgba(255,255,255,.94);
-  animation: bubble-morph 14s ease-in-out infinite alternate;
   transform: translate3d(0, calc((var(--p, .5) - .5) * -46px), 0);
 }
 .bubble-copy h2 { font-size: clamp(1.6rem, 2.7vw, 2.4rem); }
@@ -1349,50 +1339,211 @@ main { position: relative; z-index: 1; }
 }
 .chapter.in-view .split-body::after { animation-delay: .75s; }
 
-/* ---------- Performance: static backdrop, minimal live blur ---------- */
-/* Backdrop is static (no per-frame transform, no filter:blur), so glass blur
-   caches cleanly. Only text-bearing glass keeps real backdrop-filter. */
-.stage { transform: none !important; }
+/* ---------- 08 · Capsule matrix ---------- */
+.capsule-stage { position: relative; width: min(100%, 960px); height: min(100%, 600px); }
+.capsule {
+  position: absolute;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.46) 48%, rgba(255,255,255,.84));
+  border: 1px solid rgba(255,255,255,.96);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -8px 18px rgba(160,185,225,.14), 0 26px 56px -22px rgba(40,60,100,.18);
+}
+.cap-a { width: 78%; height: 26%; left: 11%; top: 37%; transform: rotate(-3deg); }
+.cap-b { width: 46%; height: 12%; left: 4%; top: 14%; transform: rotate(-9deg); }
+.cap-c { width: 38%; height: 11%; right: 5%; top: 20%; transform: rotate(8deg); }
+.cap-d { width: 52%; height: 12%; left: 8%; bottom: 13%; transform: rotate(6deg); }
+.cap-e { width: 26%; height: 13%; right: 9%; bottom: 17%; transform: rotate(-7deg); }
+.capsule-copy {
+  position: absolute;
+  z-index: 10;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+}
+.chapter.in-view .capsule-copy { opacity: 1; }
+.capsule-copy-main { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-3deg); }
+.capsule-copy-num  { right: 22%; bottom: 23.5%; transform: translate(50%, 50%) rotate(-7deg); }
 
-.lens-slab, .lens-orb, .lens-ring, .glass-pill, .island,
-.tile, .tile-core, .prism-bar, .prism-cap, .bubble,
-.glass-ring, .ring-disc, .ribbon, .ribbon-orb, .finale-tray {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+/* ---------- 09 · Faceted diamonds ---------- */
+.facet-stage { position: relative; width: min(100%, 760px); height: min(100%, 620px); }
+.facet {
+  position: absolute;
+  border-radius: 44px;
+  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(255,255,255,.44) 50%, rgba(255,255,255,.82));
+  border: 1px solid rgba(255,255,255,.96);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -10px 22px rgba(155,180,225,.16), 0 28px 60px -22px rgba(40,60,100,.18);
+}
+.f1 { width: 46%; height: 46%; left: 27%; top: 8%; transform: rotate(45deg); }
+.f2 { width: 40%; height: 40%; left: 6%; top: 36%; transform: rotate(28deg); }
+.f3 { width: 40%; height: 40%; right: 6%; top: 36%; transform: rotate(-28deg); }
+.f4 { width: 46%; height: 46%; left: 27%; bottom: 8%; transform: rotate(45deg); }
+.f5 { width: 22%; height: 22%; left: 39%; top: 39%; transform: rotate(45deg); border-radius: 26px; }
+.f6 { width: 18%; height: 18%; right: 22%; bottom: 20%; transform: rotate(-22deg); border-radius: 22px; }
+.facet-copy {
+  position: absolute;
+  z-index: 10;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+}
+.chapter.in-view .facet-copy { opacity: 1; }
+.facet-copy-main { left: 50%; top: 48%; transform: translate(-50%, -50%) rotate(-9deg); }
+.facet-copy-num  { right: 31%; bottom: 29%; transform: translate(50%, 50%) rotate(-22deg); }
+
+/* ---------- 10 · Liquid waves ---------- */
+.wave-stage { position: relative; width: 100%; height: 100%; }
+.wave {
+  position: absolute;
+  background: linear-gradient(160deg, rgba(255,255,255,.94), rgba(255,255,255,.42) 48%, rgba(255,255,255,.8));
+  border: 1px solid rgba(255,255,255,.96);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,1), inset 0 -12px 26px rgba(155,180,225,.16), 0 32px 68px -24px rgba(40,60,100,.18);
+}
+.wave-1 { width: 88%; height: 30%; left: 6%; top: 20%; border-radius: 58% 42% 64% 36% / 70% 56% 44% 30%; transform: rotate(-6deg); }
+.wave-2 { width: 92%; height: 28%; left: 4%; top: 47%; border-radius: 42% 58% 38% 62% / 40% 62% 38% 60%; transform: rotate(5deg); }
+.wave-3 { width: 70%; height: 18%; left: 16%; bottom: 11%; border-radius: 62% 38% 56% 44% / 58% 42% 58% 42%; transform: rotate(-3deg); }
+.wave-copy, .wave-sub {
+  position: absolute;
+  left: 50%;
+  z-index: 10;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+}
+.chapter.in-view .wave-copy,
+.chapter.in-view .wave-sub { opacity: 1; }
+.wave-copy { top: 52%; transform: translate(-50%, -50%) rotate(-4deg); }
+.wave-sub  { bottom: 16%; transform: translate(-50%, 50%) rotate(-3deg); }
+
+/* ---------- 11 · Glass petals ---------- */
+.petal-stage { position: relative; width: min(100%, 620px); height: min(100%, 620px); }
+.petal {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 22%; height: 54%;
+  margin-left: -11%; margin-top: -54%;
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 42% 42% / 72% 72% 28% 28%;
+  background: linear-gradient(165deg, rgba(255,255,255,.95), rgba(255,255,255,.44) 55%, rgba(255,255,255,.82));
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -10px 22px rgba(155,180,225,.16), 0 22px 50px -20px rgba(40,60,100,.16);
+}
+.p1 { transform: rotate(0deg); }
+.p2 { transform: rotate(60deg); }
+.p3 { transform: rotate(120deg); }
+.p4 { transform: rotate(180deg); }
+.p5 { transform: rotate(240deg); }
+.p6 { transform: rotate(300deg); }
+.petal-core {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 50%; height: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(150deg, rgba(255,255,255,.96), rgba(255,255,255,.58) 50%, rgba(255,255,255,.88));
+  border: 1px solid rgba(255,255,255,.98);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,1), inset 0 -12px 26px rgba(155,180,225,.16), 0 30px 64px -22px rgba(40,60,100,.18);
+}
+.petal-copy, .petal-num {
+  position: absolute;
+  z-index: 10;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+}
+.chapter.in-view .petal-copy,
+.chapter.in-view .petal-num { opacity: 1; }
+.petal-copy { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.petal-num  { right: 12%; bottom: 14%; }
+
+/* One-shot entrances for the four new chapters */
+.chapter.in-view .capsule { animation: enter-up-big 1.1s var(--ease) both; }
+.chapter.in-view .cap-b   { animation: enter-left-big 1.1s var(--ease) .1s both; }
+.chapter.in-view .cap-c   { animation: enter-right-big 1.1s var(--ease) .2s both; }
+.chapter.in-view .cap-d   { animation: enter-down-big 1.1s var(--ease) .3s both; }
+.chapter.in-view .cap-e   { animation: enter-left-big 1.1s var(--ease) .42s both; }
+.chapter.in-view .capsule-copy-main { animation: enter-up-big 1.1s var(--ease) .24s both; }
+.chapter.in-view .capsule-copy-num  { animation: enter-right-big 1.1s var(--ease) .46s both; }
+
+.chapter.in-view .facet { animation: enter-spin 1.1s var(--ease) both; }
+.chapter.in-view .f2    { animation: enter-left-big 1.1s var(--ease) .12s both; }
+.chapter.in-view .f3    { animation: enter-right-big 1.1s var(--ease) .24s both; }
+.chapter.in-view .f4    { animation: enter-down-big 1.1s var(--ease) .36s both; }
+.chapter.in-view .f6    { animation: enter-spin 1.1s var(--ease) .48s both; }
+.chapter.in-view .facet-copy-main { animation: enter-up-big 1.1s var(--ease) .28s both; }
+.chapter.in-view .facet-copy-num  { animation: enter-right-big 1.1s var(--ease) .5s both; }
+
+.chapter.in-view .wave-1 { animation: enter-left-big 1.1s var(--ease) both; }
+.chapter.in-view .wave-2 { animation: enter-right-big 1.1s var(--ease) .16s both; }
+.chapter.in-view .wave-3 { animation: enter-up-big 1.1s var(--ease) .32s both; }
+.chapter.in-view .wave-copy { animation: enter-down-big 1.1s var(--ease) .24s both; }
+.chapter.in-view .wave-sub  { animation: enter-up-big 1.1s var(--ease) .4s both; }
+
+.chapter.in-view .petal { animation: enter-spin 1.1s var(--ease) both; }
+.chapter.in-view .p2    { animation-delay: .08s; }
+.chapter.in-view .p3    { animation-delay: .16s; }
+.chapter.in-view .p4    { animation-delay: .24s; }
+.chapter.in-view .p5    { animation-delay: .32s; }
+.chapter.in-view .p6    { animation-delay: .4s; }
+.chapter.in-view .petal-core { animation: enter-up-big 1.1s var(--ease) .22s both; }
+.chapter.in-view .petal-copy { animation: enter-up-big 1.1s var(--ease) .36s both; }
+.chapter.in-view .petal-num  { animation: enter-right-big 1.1s var(--ease) .48s both; }
+
+/* Text carriers inherit the exact silhouette of the glass behind them */
+.capsule-copy-main, .capsule-copy-num {
+  padding: clamp(16px, 2.2vw, 28px) clamp(32px, 4.4vw, 62px);
+  border-radius: 999px;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -8px 18px rgba(160,185,225,.14), 0 26px 56px -22px rgba(40,60,100,.18);
+}
+.capsule-copy-num { padding: clamp(12px, 1.6vw, 20px) clamp(24px, 2.8vw, 38px); }
+.facet-copy-main, .facet-copy-num {
+  padding: clamp(14px, 2vw, 26px) clamp(28px, 3.8vw, 50px);
+  border-radius: 26px;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,1), 0 24px 50px -20px rgba(40,60,100,.18);
+}
+.wave-copy {
+  padding: clamp(18px, 2.6vw, 34px) clamp(38px, 5.6vw, 78px);
+  border-radius: 54% 46% 58% 42% / 62% 48% 52% 38%;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,1), inset 0 -10px 24px rgba(155,180,225,.16), 0 30px 64px -22px rgba(40,60,100,.18);
+}
+.wave-sub, .petal-num {
+  padding: clamp(10px, 1.4vw, 18px) clamp(24px, 2.8vw, 38px);
+  border-radius: 999px;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,1), 0 20px 44px -18px rgba(40,60,100,.16);
+}
+.petal-copy {
+  width: clamp(210px, 22vw, 280px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,1), inset 0 -12px 26px rgba(155,180,225,.16), 0 30px 64px -22px rgba(40,60,100,.18);
+}
+.petal-copy .statement-text { font-size: clamp(1.05rem, 1.9vw, 1.7rem); }
+
+/* ---------- Zero-filter rendering (no per-frame blur recalculation) ---------- */
+/* All glass is painted with layered gradients + specular rims. No backdrop-filter
+   or CSS filter anywhere, so scrolling and entrances stay compositor-only. */
+.stage { transform: none !important; }
+*, *::before, *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
 }
 .glass-panel, .orb-copy, .bubble-copy, .ring-copy,
 .split-title, .split-body, .finale-glass, .glass-strip,
-.ring-note, .ribbon-copy p {
-  backdrop-filter: blur(var(--blur));
-  -webkit-backdrop-filter: blur(var(--blur));
+.ring-note, .ribbon-copy p, .capsule-copy, .facet-copy,
+.wave-copy, .wave-sub, .petal-copy, .petal-num {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,255,255,.68) 46%, rgba(255,255,255,.9)),
+    radial-gradient(120% 120% at 22% 12%, rgba(232,241,255,.55), transparent 58%),
+    radial-gradient(120% 120% at 82% 88%, rgba(245,232,255,.42), transparent 60%);
+  border: 1px solid rgba(255,255,255,.96);
 }
 
-/* During a one-shot entrance, disable blur so every frame is pure GPU
-   compositing; restore the frosted glass once the piece settles. */
-.chapter.animating *,
-.chapter.animating *::before,
-.chapter.animating *::after {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-.chapter.animating .lens-slab,
-.chapter.animating .lens-orb,
-.chapter.animating .tile,
-.chapter.animating .tile-core,
-.chapter.animating .prism-bar,
-.chapter.animating .bubble,
-.chapter.animating .glass-ring,
-.chapter.animating .ring-disc,
-.chapter.animating .ribbon,
-.chapter.animating .ribbon-orb,
-.chapter.animating .glass-panel,
-.chapter.animating .orb-copy,
-.chapter.animating .bubble-copy,
-.chapter.animating .ring-copy,
-.chapter.animating .split-title,
-.chapter.animating .split-body,
-.chapter.animating .finale-glass {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 22px -12px rgba(40,58,96,.14) !important;
+/* Skip rendering off-screen chapters entirely — keeps 12 screens as light as 2 */
+.chapter {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vh;
 }
 
 /* ---------- Responsive ---------- */
@@ -1436,6 +1587,13 @@ main { position: relative; z-index: 1; }
   .split-title { border-radius: 30px 52px 30px 52px; }
   .split-body { border-radius: 52px 26px 52px 26px; }
   .ribbon-copy { transform: none; }
+  .capsule-copy-main, .facet-copy-main, .wave-copy { white-space: normal; text-align: center; }
+  .capsule-copy-main .statement-text, .facet-copy-main .statement-text,
+  .wave-copy .statement-text { font-size: clamp(1.15rem, 5vw, 1.8rem); }
+  .capsule-copy-num, .facet-copy-num, .wave-sub, .petal-num {
+    right: auto; left: 50%; bottom: 5%; transform: translateX(-50%);
+  }
+  .petal-stage { width: 88vw; height: 88vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

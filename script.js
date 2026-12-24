@@ -17,23 +17,16 @@
   var panel = document.getElementById('panel');
   var rig = document.getElementById('rig');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll-linked progress is monotonic: forward scroll advances --sp,
+  // upward scroll never rewinds or re-triggers an entrance.
+  var maxSp = chapters.map(function (_, i) { return i === 0 ? 1 : 0; });
+  if (chapters[0]) chapters[0].style.setProperty('--sp', '1');
+
+  var ticking = false;
   var lastProgress = -1;
   var lastCenter = -1;
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) entry.target.classList.add('in-view');
-      });
-    }, { threshold: 0.45 });
-    chapters.forEach(function (c) { io.observe(c); });
-  } else {
-    chapters.forEach(function (c) { c.classList.add('in-view'); });
-  }
-  if (chapters[0]) chapters[0].classList.add('in-view');
-
-  // Pure-math scroll tracking: no getBoundingClientRect, no layout reads.
-  var ticking = false;
   function render() {
     ticking = false;
     var vh = window.innerHeight || 1;
@@ -46,9 +39,20 @@
       lastProgress = progress;
     }
 
+    // Batch geometry reads before any style writes.
+    var rects = chapters.map(function (chapter) { return chapter.getBoundingClientRect(); });
+    var span = vh;
+    for (var i = 1; i < chapters.length; i++) {
+      var p = reduced ? 1 : clamp((vh - rects[i].top) / span, 0, 1);
+      if (p > maxSp[i] + 0.001) {
+        maxSp[i] = p;
+        chapters[i].style.setProperty('--sp', p.toFixed(3));
+      }
+    }
+
     var center = clamp(Math.round(y / vh), 0, chapters.length - 1);
     if (center !== lastCenter) {
-      dots.forEach(function (dot, i) { dot.classList.toggle('active', i === center); });
+      dots.forEach(function (dot, j) { dot.classList.toggle('active', j === center); });
       lastCenter = center;
     }
   }

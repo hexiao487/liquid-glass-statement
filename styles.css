@@ -1764,3 +1764,15 @@ main { position: relative; z-index: 1; }
   rotate: calc(var(--e) * -22deg) !important;
   opacity: calc(.14 + var(--sp) * .86) !important;
 }
+
+/* Phone / touch tuning: halve every translate & rotate amplitude through the
+   shared easing variables, so 420px sweeps stay inside a narrow viewport and
+   far fewer pixels need compositing per frame. JS also lengthens the scroll
+   span to 90% of a screen so momentum scrolling cannot skip the entrance. */
+@media (max-width: 720px), (pointer: coarse) {
+  .chapter {
+    --e: calc((1 - var(--sp)) * .5);
+    --e2: calc((1 - var(--sp2)) * .5);
+    --e3: calc((1 - var(--sp3)) * .5);
+  }
+}

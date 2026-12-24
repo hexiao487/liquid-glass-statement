@@ -1540,10 +1540,15 @@ main { position: relative; z-index: 1; }
   border: 1px solid rgba(255,255,255,.96);
 }
 
-/* Skip rendering off-screen chapters entirely — keeps 12 screens as light as 2 */
+/* Skip rendering off-screen chapters entirely — keeps 12 screens as light as 2.
+   Fixed viewport height keeps scroll position exact with no layout drift. */
 .chapter {
+  height: 100vh;
   content-visibility: auto;
-  contain-intrinsic-size: auto 100vh;
+  contain-intrinsic-size: 100vh;
+}
+@supports (height: 100svh) {
+  .chapter { height: 100svh; contain-intrinsic-size: 100svh; }
 }
 
 /* ---------- Responsive ---------- */
@@ -1611,4 +1616,75 @@ main { position: relative; z-index: 1; }
     scale: 1 !important;
     filter: none !important;
   }
+}
+
+/* ---------- Scroll-linked, one-way entrance ---------- */
+/* --sp is driven by scroll position: the moment a chapter touches the viewport
+   edge it starts, and it tracks the scroll distance 1:1. It never rewinds. */
+.chapter {
+  --sp: 0;
+  --sp2: clamp(0, calc((var(--sp) - .10) / .90), 1);
+  --sp3: clamp(0, calc((var(--sp) - .22) / .78), 1);
+  --e: calc(1 - var(--sp));
+  --e2: calc(1 - var(--sp2));
+  --e3: calc(1 - var(--sp3));
+  --p: 0;
+}
+.chapter:not(.chapter-hero):not(.chapter-finale) { --p: .5; }
+.chapter-finale { --p: .5; }
+
+/* All entrances are now pure scroll interpolation — no time-based animations */
+.chapter *, .chapter *::before, .chapter *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Group A · rise from below */
+.chapter .island, .chapter .lens-slab, .chapter .tile, .chapter .prism-bar,
+.chapter .bubble, .chapter .glass-ring, .chapter .ribbon, .chapter .capsule,
+.chapter .facet, .chapter .wave, .chapter .petal,
+.chapter .finale-glass, .chapter .finale-glow {
+  translate: 0 calc(var(--e) * 150px) !important;
+  rotate: calc(var(--e) * -12deg) !important;
+  opacity: calc(1 - var(--e)) !important;
+}
+
+/* Group B · descend from above */
+.chapter .glass-pill, .chapter .lens-orb, .chapter .tile-b, .chapter .tile-d,
+.chapter .tile-f, .chapter .tile-h, .chapter .prism-cap,
+.chapter .b2, .chapter .b5, .chapter .b8, .chapter .ribbon-orb,
+.chapter .cap-b, .chapter .f2, .chapter .wave-2, .chapter .p2,
+.chapter .finale-halo, .chapter .finale-tray {
+  translate: 0 calc(var(--e2) * -150px) !important;
+  rotate: calc(var(--e2) * 12deg) !important;
+  opacity: calc(1 - var(--e2)) !important;
+}
+
+/* Group C · sweep in from the left */
+.chapter .lens-ring, .chapter .tile-c, .chapter .tile-g,
+.chapter .prism-sweep, .chapter .b3, .chapter .b6, .chapter .b9,
+.chapter .cap-c, .chapter .f3, .chapter .wave-3, .chapter .p3 {
+  translate: calc(var(--e2) * -190px) calc(var(--e2) * 40px) !important;
+  rotate: calc(var(--e2) * -18deg) !important;
+  opacity: calc(1 - var(--e2)) !important;
+}
+
+/* Group D · sweep in from the right */
+.chapter .tile-a, .chapter .tile-e, .chapter .cap-d, .chapter .cap-e,
+.chapter .f4, .chapter .f5, .chapter .f6, .chapter .p4, .chapter .p5,
+.chapter .p6, .chapter .petal-core {
+  translate: calc(var(--e3) * 190px) calc(var(--e3) * -40px) !important;
+  rotate: calc(var(--e3) * 18deg) !important;
+  opacity: calc(1 - var(--e3)) !important;
+}
+
+/* Text carriers · float up and fade in with the glass */
+.chapter .orb-copy, .chapter .split-title, .chapter .split-body,
+.chapter .prism-copy, .chapter .glass-strip, .chapter .bubble-copy,
+.chapter .ring-copy, .chapter .ring-note, .chapter .ribbon-copy,
+.chapter .capsule-copy, .chapter .facet-copy, .chapter .wave-copy,
+.chapter .wave-sub, .chapter .petal-copy, .chapter .petal-num,
+.chapter .finale-copy {
+  translate: 0 calc(var(--e2) * 110px) !important;
+  opacity: calc(1 - var(--e2)) !important;
 }

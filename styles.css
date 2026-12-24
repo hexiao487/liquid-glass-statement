@@ -1644,9 +1644,9 @@ main { position: relative; z-index: 1; }
 .chapter .bubble, .chapter .glass-ring, .chapter .ribbon, .chapter .capsule,
 .chapter .facet, .chapter .wave, .chapter .petal,
 .chapter .finale-glass, .chapter .finale-glow {
-  translate: 0 calc(var(--e) * 260px) !important;
-  rotate: calc(var(--e) * -22deg) !important;
-  opacity: calc(.12 + var(--sp) * .88) !important;
+  translate: 0 calc(var(--e) * 420px) !important;
+  rotate: calc(var(--e) * -34deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
 }
 
 /* Group B · descend from above */
@@ -1655,36 +1655,112 @@ main { position: relative; z-index: 1; }
 .chapter .b2, .chapter .b5, .chapter .b8, .chapter .ribbon-orb,
 .chapter .cap-b, .chapter .f2, .chapter .wave-2, .chapter .p2,
 .chapter .finale-halo, .chapter .finale-tray {
-  translate: 0 calc(var(--e2) * -260px) !important;
-  rotate: calc(var(--e2) * 22deg) !important;
-  opacity: calc(.12 + var(--sp2) * .88) !important;
+  translate: 0 calc(var(--e2) * -420px) !important;
+  rotate: calc(var(--e2) * 34deg) !important;
+  opacity: calc(.14 + var(--sp2) * .86) !important;
 }
 
 /* Group C · sweep in from the left */
 .chapter .lens-ring, .chapter .tile-c, .chapter .tile-g,
 .chapter .prism-sweep, .chapter .b3, .chapter .b6, .chapter .b9,
 .chapter .cap-c, .chapter .f3, .chapter .wave-3, .chapter .p3 {
-  translate: calc(var(--e2) * -320px) calc(var(--e2) * 70px) !important;
-  rotate: calc(var(--e2) * -28deg) !important;
-  opacity: calc(.12 + var(--sp2) * .88) !important;
+  translate: calc(var(--e2) * -520px) calc(var(--e2) * 110px) !important;
+  rotate: calc(var(--e2) * -44deg) !important;
+  opacity: calc(.14 + var(--sp2) * .86) !important;
 }
 
 /* Group D · sweep in from the right */
 .chapter .tile-a, .chapter .tile-e, .chapter .cap-d, .chapter .cap-e,
 .chapter .f4, .chapter .f5, .chapter .f6, .chapter .p4, .chapter .p5,
 .chapter .p6, .chapter .petal-core {
-  translate: calc(var(--e3) * 320px) calc(var(--e3) * -70px) !important;
-  rotate: calc(var(--e3) * 28deg) !important;
-  opacity: calc(.12 + var(--sp3) * .88) !important;
+  translate: calc(var(--e3) * 520px) calc(var(--e3) * -110px) !important;
+  rotate: calc(var(--e3) * 44deg) !important;
+  opacity: calc(.14 + var(--sp3) * .86) !important;
 }
 
-/* Text carriers · float up and fade in with the glass */
-.chapter .orb-copy, .chapter .split-title, .chapter .split-body,
-.chapter .prism-copy, .chapter .glass-strip, .chapter .bubble-copy,
-.chapter .ring-copy, .chapter .ring-note, .chapter .ribbon-copy,
-.chapter .capsule-copy, .chapter .facet-copy, .chapter .wave-copy,
-.chapter .wave-sub, .chapter .petal-copy, .chapter .petal-num,
+/* Text carriers · each flies along the direction of its own glass form */
+.chapter .orb-copy {
+  translate: 0 calc(var(--e) * 380px) !important;
+  rotate: calc(var(--e) * -30deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .split-title {
+  translate: calc(var(--e2) * -420px) calc(var(--e2) * -90px) !important;
+  rotate: calc(var(--e2) * -34deg) !important;
+  opacity: calc(.14 + var(--sp2) * .86) !important;
+}
+.chapter .split-body {
+  translate: calc(var(--e3) * 420px) calc(var(--e3) * 90px) !important;
+  rotate: calc(var(--e3) * 34deg) !important;
+  opacity: calc(.14 + var(--sp3) * .86) !important;
+}
+.chapter .prism-copy, .chapter .glass-strip {
+  translate: 0 calc(var(--e) * -380px) !important;
+  rotate: calc(var(--e) * 28deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .bubble-copy {
+  translate: 0 calc(var(--e) * -360px) !important;
+  rotate: calc(var(--e) * 32deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .ring-copy {
+  translate: calc(var(--e) * 340px) calc(var(--e) * 260px) !important;
+  rotate: calc(var(--e) * -52deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .ring-note {
+  translate: calc(var(--e2) * -360px) calc(var(--e2) * 180px) !important;
+  rotate: calc(var(--e2) * 38deg) !important;
+  opacity: calc(.14 + var(--sp2) * .86) !important;
+}
+.chapter .ribbon-copy {
+  translate: calc(var(--e2) * -440px) calc(var(--e2) * 150px) !important;
+  rotate: calc(var(--e2) * -40deg) !important;
+  opacity: calc(.14 + var(--sp2) * .86) !important;
+}
+.chapter .capsule-copy-main {
+  translate: calc(var(--e) * -440px) calc(var(--e) * 130px) !important;
+  rotate: calc(var(--e) * -32deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .capsule-copy-num {
+  translate: calc(var(--e3) * 400px) calc(var(--e3) * -130px) !important;
+  rotate: calc(var(--e3) * 42deg) !important;
+  opacity: calc(.14 + var(--sp3) * .86) !important;
+}
+.chapter .facet-copy-main {
+  translate: calc(var(--e) * 440px) calc(var(--e) * 170px) !important;
+  rotate: calc(var(--e) * 44deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .facet-copy-num {
+  translate: calc(var(--e2) * -380px) calc(var(--e2) * -150px) !important;
+  rotate: calc(var(--e2) * -40deg) !important;
+  opacity: calc(.14 + var(--sp2) * .86) !important;
+}
+.chapter .wave-copy {
+  translate: calc(var(--e) * -440px) calc(var(--e) * -90px) !important;
+  rotate: calc(var(--e) * -36deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .wave-sub {
+  translate: calc(var(--e2) * 420px) calc(var(--e2) * 110px) !important;
+  rotate: calc(var(--e2) * 34deg) !important;
+  opacity: calc(.14 + var(--sp2) * .86) !important;
+}
+.chapter .petal-copy {
+  translate: 0 calc(var(--e) * 400px) !important;
+  rotate: calc(var(--e) * -70deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
+}
+.chapter .petal-num {
+  translate: calc(var(--e3) * -380px) calc(var(--e3) * 190px) !important;
+  rotate: calc(var(--e3) * 56deg) !important;
+  opacity: calc(.14 + var(--sp3) * .86) !important;
+}
 .chapter .finale-copy {
-  translate: 0 calc(var(--e2) * 180px) !important;
-  opacity: calc(.1 + var(--sp2) * .9) !important;
+  translate: 0 calc(var(--e) * 380px) !important;
+  rotate: calc(var(--e) * -22deg) !important;
+  opacity: calc(.14 + var(--sp) * .86) !important;
 }

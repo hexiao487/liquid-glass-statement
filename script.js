@@ -17,11 +17,23 @@
   var panel = document.getElementById('panel');
   var rig = document.getElementById('rig');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobileMQ = window.matchMedia('(max-width: 720px), (pointer: coarse)');
+  var isMobile = mobileMQ.matches;
 
   // Scroll-linked progress is monotonic: forward scroll advances --sp,
   // upward scroll never rewinds or re-triggers an entrance.
   var maxSp = chapters.map(function (_, i) { return i === 0 ? 1 : 0; });
   if (chapters[0]) chapters[0].style.setProperty('--sp', '1');
+
+  // Cache each chapter's document top and height once per layout change.
+  // Reading geometry on every scroll frame is the main cause of jank on phones.
+  var tops = [];
+  var heights = [];
+  function measure() {
+    tops = chapters.map(function (c) { return c.offsetTop; });
+    heights = chapters.map(function (c) { return c.offsetHeight; });
+  }
+  measure();
 
   var ticking = false;
   var lastProgress = -1;
@@ -39,16 +51,21 @@
       lastProgress = progress;
     }
 
-    // Batch geometry reads before any style writes.
-    var rects = chapters.map(function (chapter) { return chapter.getBoundingClientRect(); });
-    // Complete the entrance within the first 55% of a viewport after the chapter
-    // touches the bottom edge, with an ease-out curve so motion is unmistakable
-    // right from the edge instead of being spread thinly across a whole screen.
-    var span = vh * 0.55;
+    // On touch devices the entrance spans 90% of a screen so momentum scrolling
+    // cannot skip it in one frame; on desktop 65% keeps it crisp.
+    var spanFactor = isMobile ? 0.9 : 0.65;
+    var step = isMobile ? 0.012 : 0.001;
     for (var i = 1; i < chapters.length; i++) {
-      var t = reduced ? 1 : clamp((vh - rects[i].top) / span, 0, 1);
-      var p = 1 - (1 - t) * (1 - t);
-      if (p > maxSp[i] + 0.001) {
+      if (maxSp[i] >= 1) continue;
+      var rectTop = tops[i] - y;
+      if (rectTop > vh + heights[i] * 0.4) continue;
+      var h = heights[i] || vh;
+      var t = reduced ? 1 : clamp((vh - rectTop) / (h * spanFactor), 0, 1);
+      // Ease-out that starts decisively but keeps moving through the screen,
+      // so the motion is visible all the way into place.
+      var p = reduced ? 1 : (isMobile ? 0.25 * t + 0.75 * (1 - (1 - t) * (1 - t)) : 1 - (1 - t) * (1 - t));
+      if (t >= 0.995) p = 1;
+      if (p > maxSp[i] + step || (p === 1 && maxSp[i] < 1)) {
         maxSp[i] = p;
         chapters[i].style.setProperty('--sp', p.toFixed(3));
       }
@@ -68,12 +85,20 @@
     }
   }
 
+  function onLayoutChange() {
+    isMobile = mobileMQ.matches;
+    measure();
+    onScroll();
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('resize', onLayoutChange, { passive: true });
+  window.addEventListener('orientationchange', onLayoutChange, { passive: true });
+  window.addEventListener('load', onLayoutChange, { once: true });
   render();
 
-  // Specular tilt on the opening glass only
-  if (rig && panel && !reduced) {
+  // Specular tilt on desktop only — touch pointers have no hover.
+  if (rig && panel && !reduced && !isMobile) {
     rig.addEventListener('pointermove', function (e) {
       var r = panel.getBoundingClientRect();
       var nx = clamp((e.clientX - r.left) / r.width, 0, 1);

@@ -41,9 +41,13 @@
 
     // Batch geometry reads before any style writes.
     var rects = chapters.map(function (chapter) { return chapter.getBoundingClientRect(); });
-    var span = vh;
+    // Complete the entrance within the first 55% of a viewport after the chapter
+    // touches the bottom edge, with an ease-out curve so motion is unmistakable
+    // right from the edge instead of being spread thinly across a whole screen.
+    var span = vh * 0.55;
     for (var i = 1; i < chapters.length; i++) {
-      var p = reduced ? 1 : clamp((vh - rects[i].top) / span, 0, 1);
+      var t = reduced ? 1 : clamp((vh - rects[i].top) / span, 0, 1);
+      var p = 1 - (1 - t) * (1 - t);
       if (p > maxSp[i] + 0.001) {
         maxSp[i] = p;
         chapters[i].style.setProperty('--sp', p.toFixed(3));
